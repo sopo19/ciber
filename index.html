@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>მე ვარ ინტერნეტის მცველი! — 30 ნოემბერი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="sparkle sparkle-1">✨</div>
+    <div class="sparkle sparkle-2">🛡️</div>
+    <div class="sparkle sparkle-3">⭐</div>
+    <div class="sparkle sparkle-4">🔒</div>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <button id="brandHomeBtn" class="brand-btn" type="button" title="მთავარ გვერდზე დაბრუნება">
+        <span class="brand-shield">🛡️</span>
+        <span class="brand-texts">
+          <span class="brand-title">მე ვარ ინტერნეტის მცველი!</span>
+          <span class="brand-sub">30 ნოემბერი • კომპიუტერული უსაფრთხოების დღე</span>
+        </span>
+      </button>
+
+      <nav class="top-nav" aria-label="მთავარი ნავიგაცია">
+        <button id="navHomeBtn" class="nav-pill active" type="button">
+          <span>🏠</span><span>მთავარი</span>
+        </button>
+        <button id="navColoringBtn" class="nav-pill nav-pill-art" type="button">
+          <span>🎨</span><span>გასაფერადებლები</span>
+        </button>
+        <button id="navDiplomaBtn" class="nav-pill nav-pill-gold" type="button">
+          <span>🏆</span><span>დიპლომი</span>
+        </button>
+      </nav>
+
+      <div class="top-status">
+        <div class="star-counter" title="შეგროვებული ვარსკვლავები">
+          <span class="star-icon">⭐</span>
+          <span id="starCount">0</span>
+        </div>
+        <button id="soundToggleBtn" class="sound-btn" type="button" aria-pressed="true" title="ხმის ჩართვა/გამორთვა">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="sound-label">ხმა</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="stageProgressBar" class="stage-progress-wrap">
+      <div class="stage-steps" role="list" aria-label="თამაშის 5 ეტაპი">
+        <button class="stage-step" data-stage="1" type="button">
+          <span class="step-num">1</span>
+          <span class="step-name">გაიცანი ბიტო</span>
+        </button>
+        <span class="step-line"></span>
+        <button class="stage-step" data-stage="2" type="button">
+          <span class="step-num">2</span>
+          <span class="step-name">უსაფრთხოა?</span>
+        </button>
+        <span class="step-line"></span>
+        <button class="stage-step" data-stage="3" type="button">
+          <span class="step-num">3</span>
+          <span class="step-name">ციფრული მონსტრი</span>
+        </button>
+        <span class="step-line"></span>
+        <button class="stage-step" data-stage="4" type="button">
+          <span class="step-num">4</span>
+          <span class="step-name">ძლიერი პაროლი</span>
+        </button>
+        <span class="step-line"></span>
+        <button class="stage-step" data-stage="5" type="button">
+          <span class="step-num">5</span>
+          <span class="step-name">ფინალური მისია</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain" class="app-main">
+    <!-- Dynamic screen content rendered by game.js / coloring.js -->
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>
+      🛡️ „მე ვარ ინტერნეტის მცველი!“ — უსაფრთხო, რეგისტრაციის გარეშე საგანმანათლებლო თამაში • 30 ნოემბერი
+    </p>
+  </footer>
+
+  <script src="audio.js"></script>
+  <script src="coloring.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
