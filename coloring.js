@@ -261,6 +261,7 @@
       this.boundEndStroke = () => this.finishStroke();
       window.addEventListener("mouseup", this.boundEndStroke);
       window.addEventListener("touchend", this.boundEndStroke);
+      window.addEventListener("touchcancel", this.boundEndStroke);
     }
 
     finishStroke() {

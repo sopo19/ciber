@@ -1,6 +1,6 @@
 /**
  * „მე ვარ ინტერნეტის მცველი!“
- * Interactive Georgian Cyber Safety Game for 7-year-old 2nd Graders.
+ * Interactive Georgian Cyber Safety Game for 7-year-old Children.
  * Theme: November 30 — International Computer Security Day.
  * Zero registration, zero personal info requested.
  */
@@ -1225,6 +1225,10 @@
             this.s4Speech = `💡 მინიშნება: პაროლს ჯერ აკლია: ${missing.join(", ")}. დაამატე და კიდევ სცადე!`;
             this.renderStage4();
           }
+          const bitoEl = this.mainEl.querySelector(".bito-companion");
+          if (bitoEl && window.innerWidth <= 768) {
+            bitoEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
         });
       }
 
@@ -1426,6 +1430,13 @@
                 </div>
               </div>
 
+              <div class="diploma-teacher-row">
+                <div class="diploma-teacher-block">
+                  <span class="teacher-label">👩‍🏫 მასწავლებელი:</span>
+                  <span class="teacher-name">სოფიო შენგელია</span>
+                </div>
+              </div>
+
               <div class="diploma-footer-row">
                 <div class="diploma-bito-stamp">
                   <div class="stamp-circle">🤖 ბიტოს ბეჭედი • 100% დაცულია</div>
@@ -1526,55 +1537,46 @@
     }
 
     /**
-     * Draws a crisp, offline-safe PNG diploma directly on Canvas 2D
-     * so downloading works even when opened locally via file://.
+     * Draws PNG diploma on Canvas — offline-safe, no external fonts needed at export time.
+     * Georgian text is embedded via code-points so no encoding issues arise.
      */
     exportDiplomaPNG(hero, theme) {
       const canvas = document.createElement("canvas");
       canvas.width = 1400;
-      canvas.height = 950;
+      canvas.height = 980;
       const ctx = canvas.getContext("2d");
 
-      // Background
       ctx.fillStyle = theme.bg;
-      ctx.fillRect(0, 0, 1400, 950);
+      ctx.fillRect(0, 0, 1400, 980);
 
-      // Outer decorative border
       ctx.strokeStyle = theme.border;
       ctx.lineWidth = 22;
-      ctx.strokeRect(28, 28, 1344, 894);
-
+      ctx.strokeRect(28, 28, 1344, 924);
       ctx.strokeStyle = "#fbbf24";
       ctx.lineWidth = 6;
       ctx.setLineDash([18, 10]);
-      ctx.strokeRect(56, 56, 1288, 838);
+      ctx.strokeRect(56, 56, 1288, 868);
       ctx.setLineDash([]);
 
-      // Header date
-      ctx.fillStyle = theme.accent;
-      ctx.font = "bold 28px 'Noto Sans Georgian', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("30 ნოემბერი • კომპიუტერული უსაფრთხოების საერთაშორისო დღე", 700, 135);
 
-      // Title
+      ctx.fillStyle = theme.accent;
+      ctx.font = "bold 27px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText("30 \u10dc\u10dd\u10d4\u10db\u10d1\u10d4\u10e0\u10d8 \u2022 \u10d9\u10dd\u10db\u10de\u10d8\u10e3\u10e2\u10d4\u10e0\u10e3\u10da\u10d8 \u10e3\u10e1\u10d0\u10e4\u10e0\u10d7\u10ee\u10dd\u10d4\u10d1\u10d8\u10e1 \u10e1\u10d0\u10d4\u10e0\u10d7\u10d0\u10e8\u10dd\u10e0\u10d8\u10e1\u10dd \u10d3\u10e6\u10d4", 700, 128);
+
       ctx.fillStyle = "#0f172a";
-      ctx.font = "900 62px 'Noto Sans Georgian', sans-serif";
-      ctx.fillText("🛡️ კიბერგმირის დიპლომი 🏆", 700, 225);
+      ctx.font = "900 58px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText("\u10d9\u10d8\u10d1\u10d4\u10e0\u10d2\u10db\u10d8\u10e0\u10d8\u10e1 \u10d3\u10d8\u10de\u10da\u10dd\u10db\u10d8", 700, 212);
 
-      // Subtitle
       ctx.fillStyle = "#334155";
-      ctx.font = "600 30px 'Noto Sans Georgian', sans-serif";
-      ctx.fillText("ეს საპატიო დიპლომი გადაეცემა პატარა ინტერნეტის მცველს:", 700, 315);
+      ctx.font = "600 28px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText("\u10d4\u10e1 \u10e1\u10d0\u10de\u10d0\u10e2\u10d8\u10dd \u10d3\u10d8\u10de\u10da\u10dd\u10db\u10d8 \u10d2\u10d0\u10d3\u10d0\u10d4\u10ea\u10d4\u10db\u10d0 \u10de\u10d0\u10e2\u10d0\u10e0\u10d0 \u10d8\u10dc\u10e2\u10d4\u10e0\u10dc\u10d4\u10e2\u10d8\u10e1 \u10db\u10ea\u10d5\u10d4\u10da\u10e1:", 700, 294);
 
-      // Hero badge pill
+      // Recipient pill
       ctx.fillStyle = "#ffffff";
       ctx.strokeStyle = theme.border;
       ctx.lineWidth = 6;
-      const rx = 350;
-      const ry = 355;
-      const rw = 700;
-      const rh = 115;
-      const rr = 36;
+      const rx = 300, ry = 328, rw = 800, rh = 108, rr = 36;
       ctx.beginPath();
       ctx.moveTo(rx + rr, ry);
       ctx.arcTo(rx + rw, ry, rx + rw, ry + rh, rr);
@@ -1586,37 +1588,41 @@
       ctx.stroke();
 
       const cleanName = this.playerName.trim();
-      const displayRecipient = cleanName ? `${hero.icon} ${cleanName}` : `${hero.icon} ${hero.label}`;
-
       ctx.fillStyle = theme.accent;
-      ctx.font = "900 48px 'Noto Sans Georgian', sans-serif";
-      ctx.fillText(displayRecipient, 700, 428);
+      ctx.font = "900 46px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText((cleanName ? hero.icon + " " + cleanName : hero.icon + " " + hero.label), 700, 400);
 
+      let yOff = 460;
       if (cleanName) {
         ctx.fillStyle = "#475569";
-        ctx.font = "700 24px 'Noto Sans Georgian', sans-serif";
-        ctx.fillText(`წოდება: ${hero.label}`, 700, 504);
+        ctx.font = "700 23px 'Noto Sans Georgian', sans-serif";
+        ctx.fillText("\u10ec\u10dd\u10d3\u10d4\u10d1\u10d0: " + hero.label, 700, yOff);
+        yOff += 48;
       }
 
-      // Description lines
       ctx.fillStyle = "#1e293b";
-      ctx.font = "600 28px 'Noto Sans Georgian', sans-serif";
-      ctx.fillText("წარმატებით დაასრულა თამაშის „მე ვარ ინტერნეტის მცველი!“ 5-ვე ეტაპი,", 700, 548);
-      ctx.fillText("იცის ძლიერი პაროლის შექმნა, ცნობს ციფრულ მონსტრებს", 700, 595);
-      ctx.fillText("და იცავს უსაფრთხო ინტერნეტის წესებს!", 700, 642);
+      ctx.font = "600 26px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText("\u10ec\u10d0\u10e0\u10db\u10d0\u10e2\u10d4\u10d1\u10d8\u10d7 \u10d3\u10d0\u10d0\u10e1\u10e0\u10e3\u10da\u10d0 \u10d7\u10d0\u10db\u10d0\u10e8\u10d8\u10e1 5-\u10d5\u10d4 \u10d4\u10e2\u10d0\u10de\u10d8,", 700, yOff + 10);
+      ctx.fillText("\u10d8\u10ea\u10d8\u10e1 \u10eb\u10da\u10d8\u10d4\u10e0\u10d8 \u10de\u10d0\u10e0\u10dd\u10da\u10d8\u10e1 \u10e8\u10d4\u10e5\u10db\u10dc\u10d0, \u10ea\u10dc\u10dd\u10d1\u10e1 \u10ea\u10d8\u10e4\u10e0\u10e3\u10da \u10db\u10dd\u10dc\u10e1\u10e2\u10e0\u10d4\u10d1\u10e1", 700, yOff + 56);
+      ctx.fillText("\u10d3\u10d0 \u10d8\u10ea\u10d0\u10d5\u10e1 \u10e3\u10e1\u10d0\u10e4\u10e0\u10d7\u10ee\u10dd \u10d8\u10dc\u10e2\u10d4\u10e0\u10dc\u10d4\u10e2\u10d8\u10e1 \u10ec\u10d4\u10e1\u10d4\u10d1\u10e1!", 700, yOff + 102);
 
-      // Stars & Stamp
+      // Teacher
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 29px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText("\u10db\u10d0\u10e1\u10ec\u10d0\u10d5\u10da\u10d4\u10d1\u10d4\u10da\u10d8: \u10e1\u10dd\u10e4\u10d8\u10dd \u10e8\u10d4\u10dc\u10d2\u10d4\u10da\u10d8\u10d0", 700, yOff + 160);
+
+      // Stars
       ctx.fillStyle = "#f59e0b";
-      ctx.font = "bold 46px sans-serif";
-      ctx.fillText("⭐ ⭐ ⭐ ⭐ ⭐", 700, 725);
+      ctx.font = "bold 40px sans-serif";
+      ctx.fillText("\u2B50 \u2B50 \u2B50 \u2B50 \u2B50", 700, yOff + 220);
 
       ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 28px 'Noto Sans Georgian', sans-serif";
-      ctx.fillText(`შეგროვებული ვარსკვლავები: ${this.stars}   •   მრჩეველი: რობოტი ბიტო 🤖`, 700, 800);
+      ctx.font = "bold 24px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText("\u10e8\u10d4\u10d2\u10e0\u10dd\u10d5\u10d4\u10d1\u10e3\u10da\u10d8 \u10d5\u10d0\u10e0\u10e1\u10d9\u10d5\u10da\u10d0\u10d5\u10d4\u10d1\u10d8: " + this.stars + "   \u2022   \u10db\u10e0\u10e9\u10d4\u10d5\u10d4\u10da\u10d8: \u10e0\u10dd\u10d1\u10dd\u10e2\u10d8 \u10d1\u10d8\u10e2\u10dd", 700, yOff + 266);
 
       ctx.fillStyle = theme.accent;
-      ctx.font = "bold 24px 'Noto Sans Georgian', sans-serif";
-      ctx.fillText("„მე ვარ ინტერნეტის მცველი!“ — 100% დაცულია", 700, 855);
+      ctx.font = "bold 20px 'Noto Sans Georgian', sans-serif";
+      ctx.fillText("30 \u10dc\u10dd\u10d4\u10db\u10d1\u10d4\u10e0\u10d8 \u2014 \u10d9\u10dd\u10db\u10de\u10d8\u10e3\u10e2\u10d4\u10e0\u10e3\u10da\u10d8 \u10e3\u10e1\u10d0\u10e4\u10e0\u10d7\u10ee\u10dd\u10d4\u10d1\u10d8\u10e1 \u10e1\u10d0\u10d4\u10e0\u10d7\u10d0\u10e8\u10dd\u10e0\u10d8\u10e1\u10dd \u10d3\u10e6\u10d4 \u2022 100% \u10d3\u10d0\u10ea\u10e3\u10da\u10d8\u10d0", 700, yOff + 304);
 
       const url = canvas.toDataURL("image/png");
       const a = document.createElement("a");
